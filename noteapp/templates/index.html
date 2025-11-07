@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Web Note App</title>
+</head>
+<body>
+    <h1>Welcome to the Web Note App!</h1>
+     <p id="welcome"></p> 
+    <ul>
+        <li><a href="/add">Add a note</a></li>
+        <li><a href="/notes">View all notes</a></li>
+        <li><a href="/search">Search notes</a></li>
+    </ul>
+    <script>
+
+        let name = localStorage.getItem("username");
+
+       
+        if (!name) {
+            name = prompt("What's your name?");
+            localStorage.setItem("username", name);
+            document.getElementById("welcome").innerText = "Welcome " + name + "!";
+        } 
+        
+        else {
+            document.getElementById("welcome").innerText = "Welcome back, " + name + "!";
+        }
+    </script>
+</body>
+</html>
+

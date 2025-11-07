@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <meta charset="utf-8">
+  <title>All Notes</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>All Notes</h1>
+
+  <ul>
+    {% for note in notes %}
+      <li>{{ note }}</li>
+    {% endfor %}
+  </ul>
+
+  <a href="/">Back home</a>
+</body>
+</html>
+
+

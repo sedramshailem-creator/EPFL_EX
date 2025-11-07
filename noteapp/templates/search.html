@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <meta charset="utf-8">
+  <title>Search Notes</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Search Notes</h1>
+
+  <form method="POST" action="/search">
+    <input type="text" name="query" placeholder="Type to search..." required>
+    <button type="submit">Search</button>
+  </form>
+
+  {% if results %}
+    <h3>Results:</h3>
+    <ul>
+      {% for note in results %}
+        <li>{{ note }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <a href="/">Back home</a>
+</body>
+</html>
